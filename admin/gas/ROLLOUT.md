@@ -18,7 +18,7 @@ Node 上の模擬環境（`npm run test:unit`）では次を確認済み。た�
 2. コピー側の「拡張機能 → Apps Script」を開き、`Code.merged.gs` の全文を貼り付けて保存。
 3. 関数 `setupSourceColumn` を 1 回実行（権限の承認が出たら承認）。F1 に `source` が入る。
 4. 「デプロイ → 新しいデプロイ → ウェブアプリ」。実行：自分／アクセス：全員。**発行された URL はテスト用**（本番 URL とは別）。
-5. 確認：`node tools/verify-gas.cjs "$TEST_URL" --write` で下記 (a)〜(d) を自動確認できる。手で行う場合は次の curl（注意：`-X POST` を付けると、リダイレクト先へ POST し直して「Page Not Found」になる。`-d` だけにすること。応答の JSON は、書き込みが成功しても表示されない場合がある）：
+5. 確認：`node tools/verify-gas.cjs "$TEST_URL" --write` で下記 (a)〜(d) を自動確認できる。手で行う場合は次の curl（注意：`-X POST` を付けると、リダイレクト先へ POST し直して「Page Not Found」になる。`-d` だけにすること）：
 
    ```
    # (a) source が保存される → {"ok":true}、シートの F 列が public
