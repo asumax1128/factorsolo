@@ -18,16 +18,16 @@ Node 上の模擬環境（`npm run test:unit`）では次を確認済み。た�
 2. コピー側の「拡張機能 → Apps Script」を開き、`Code.merged.gs` の全文を貼り付けて保存。
 3. 関数 `setupSourceColumn` を 1 回実行（権限の承認が出たら承認）。F1 に `source` が入る。
 4. 「デプロイ → 新しいデプロイ → ウェブアプリ」。実行：自分／アクセス：全員。**発行された URL はテスト用**（本番 URL とは別）。
-5. 確認（ターミナルで、`TEST_URL` をテスト用 URL に置き換える）：
+5. 確認：`node tools/verify-gas.cjs "$TEST_URL" --write` で下記 (a)〜(d) を自動確認できる。手で行う場合は次の curl（注意：`-X POST` を付けると、リダイレクト先へ POST し直して「Page Not Found」になる。`-d` だけにすること。応答の JSON は、書き込みが成功しても表示されない場合がある）：
 
    ```
    # (a) source が保存される → {"ok":true}、シートの F 列が public
-   curl -sL -X POST "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":400,"caught":12,"difficulty":"easy","source":"public"}'
+   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":400,"caught":12,"difficulty":"easy","source":"public"}'
    # (b) 異常値が弾かれる → {"ok":false,"error":"invalid score"}（行は増えない）
-   curl -sL -X POST "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":99999,"caught":12,"difficulty":"easy","source":"public"}'
-   curl -sL -X POST "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"<b>","score":100,"caught":3,"difficulty":"easy","source":"public"}'
+   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":99999,"caught":12,"difficulty":"easy","source":"public"}'
+   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"<b>","score":100,"caught":3,"difficulty":"easy","source":"public"}'
    # (c) 従来の登録（source なし）は今まで通り → {"ok":true}、F 列は空
-   curl -sL -X POST "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"ほんたい","score":300,"caught":10,"difficulty":"easy"}'
+   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"ほんたい","score":300,"caught":10,"difficulty":"easy"}'
    # (d) 読み取りで既存レコードの表示が変わらない（source が付くのは公開版の行だけ）
    curl -sL "$TEST_URL"
    ```
