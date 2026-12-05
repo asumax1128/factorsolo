@@ -1,7 +1,7 @@
 {
   "name": "factorfactor-solo",
   "private": true,
-  "description": "FACTOR×FACTOR ソロ公開版（仮名）。ソロモードのみ。ランキングだけ本体と共有。",
+  "description": "FACTOR×FACTOR solo（公開版）。ソロモードのみ。ランキングだけ本体と共有。",
   "scripts": {
     "build": "node scripts/build.cjs",
     "test:unit": "node --test tests/ranking-client.test.cjs",

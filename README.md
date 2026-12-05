@@ -1,7 +1,7 @@
-# factorfactor-solo（仮名）— FACTOR × FACTOR ソロ公開版
+# factorfactor-solo — FACTOR×FACTOR solo（公開版）
 
 X で紹介するための公開版。**ソロモードだけ**を入れ、ランキングだけを生徒向け本体
-（`asumax1128/factorfactor`）と共有する。リポジトリ名・タイトル表記は仮（未決事項）。
+（`asumax1128/factorfactor`）と共有する。リポジトリ名は `factorfactor-solo`、タイトル表記は「FACTOR×FACTOR solo」（管理人決定）。
 
 - 元にした本体：`asumax1128/factorfactor` の main（コミット `d884be7`、Ver.6.45）。本体には一切変更を加えていない。
 - オンライン対戦・協力ボス（週替わりボス）・学びの部屋・アカウント／ログイン・プロフィール・称号は、無効化ではなくコードごと削除。
@@ -44,3 +44,9 @@ CHROMIUM_PATH=/path/to/chromium npm run test:browser   # 模擬GASでのブラ�
 
 `src/app.jsx` は本体の `index.html` のソロ部分を切り出して編集したもの。`src/solo-help.jsx` / `solo-summary.jsx` は
 本体の `next-help-ui.jsx` / `next-battle-result-ui.jsx` / `result-shell.jsx` からソロに必要な部分だけを残したもの。
+
+## 既存レコードの扱い
+
+ランキングには、現在のゲームの理論上限を超える既存レコードが3件ある（以前の点数仕様による正規の記録。管理人確認済み）。
+削除も修正もしない。検証（クライアント・GAS 側の提案とも）は **`source = "public"` の新規書き込みにだけ**効かせ、
+既存レコードと従来（source なし）の投稿には一切影響させない。読み取り側は上限による絞り込みをしない。
