@@ -22,12 +22,12 @@ Node 上の模擬環境（`npm run test:unit`）では次を確認済み。た�
 
    ```
    # (a) source が保存される → {"ok":true}、シートの F 列が public
-   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":400,"caught":12,"difficulty":"easy","source":"public"}'
+   curl -sL "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":400,"caught":12,"difficulty":"easy","source":"public"}'
    # (b) 異常値が弾かれる → {"ok":false,"error":"invalid score"}（行は増えない）
-   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":99999,"caught":12,"difficulty":"easy","source":"public"}'
-   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"<b>","score":100,"caught":3,"difficulty":"easy","source":"public"}'
+   curl -sL "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"てすと","score":99999,"caught":12,"difficulty":"easy","source":"public"}'
+   curl -sL "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"<b>","score":100,"caught":3,"difficulty":"easy","source":"public"}'
    # (c) 従来の登録（source なし）は今まで通り → {"ok":true}、F 列は空
-   curl -sL -d "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"ほんたい","score":300,"caught":10,"difficulty":"easy"}'
+   curl -sL "$TEST_URL" -H 'Content-Type: text/plain' -d '{"name":"ほんたい","score":300,"caught":10,"difficulty":"easy"}'
    # (d) 読み取りで既存レコードの表示が変わらない（source が付くのは公開版の行だけ）
    curl -sL "$TEST_URL"
    ```
