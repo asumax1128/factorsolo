@@ -120,7 +120,14 @@ test('連投制限：30秒に1回', async () => {
 });
 
 test('サーバー側の失敗は成功扱いにしない', async () => {
-  await assert.rejects(R.submit(good, env({ respond: () => ({ ok: true, json: async () => ({ ok: false, error: 'nope' }) }) }).opts), (e) => e.code === 'SERVER' && e.message === 'nope');
+  await assert.rejects(R.submit(good, env({ respond: () => ({ ok: true, json: async () => ({ ok: false, error: 'nope' }) }) }).opts), (e) => e.code === 'SERVER' && e.message === 'サーバーエラー');
   await assert.rejects(R.submit(good, env({ respond: () => ({ ok: true, json: async () => { throw new Error('html'); } }) }).opts), (e) => e.code === 'SERVER');
   await assert.rejects(R.submit(good, env({ respond: () => { throw new TypeError('fetch failed'); } }).opts), (e) => e.code === 'NETWORK');
+});
+
+test('GAS のエラーコードをやさしい表示に直す（closed→お休み中=DISABLED / busy / invalid）', async () => {
+  const rej = (error) => R.submit(good, env({ respond: () => ({ ok: true, json: async () => ({ ok: false, error }) }) }).opts);
+  await assert.rejects(rej('closed'), (e) => e.code === 'DISABLED' && /お休み中/.test(e.message));
+  await assert.rejects(rej('busy'), (e) => e.code === 'SERVER' && /混み合って/.test(e.message));
+  await assert.rejects(rej('invalid score'), (e) => e.code === 'INVALID' && /score/.test(e.message));
 });

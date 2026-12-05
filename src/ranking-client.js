@@ -85,7 +85,13 @@
     } catch (e) { throw fail('NETWORK', 'ランキングのサーバーに接続できません'); }
     var data;
     try { data = await res.json(); } catch (e) { throw fail('SERVER', 'サーバーの返事が読み取れません'); }
-    if (!res.ok || (data && data.ok === false)) throw fail('SERVER', (data && data.error) || 'サーバーエラー');
+    if (!res.ok || (data && data.ok === false)) {
+      const er = String((data && data.error) || '');
+      if (er === 'closed') throw fail('DISABLED', 'いま、ランキングへの登録はお休み中です（ゲームはそのまま遊べます）');
+      if (er === 'busy') throw fail('SERVER', 'いま混み合っています。少し待ってからもう一度ためしてね');
+      if (/^invalid /.test(er)) throw fail('INVALID', '登録できない内容でした（' + er.slice(8) + '）');
+      throw fail('SERVER', 'サーバーエラー');
+    }
     return data;
   }
 

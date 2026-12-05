@@ -1,7 +1,7 @@
-# factorfactor-solo — FACTOR×FACTOR solo（公開版）
+# factorsolo — FACTOR×FACTOR solo（公開版）
 
 X で紹介するための公開版。**ソロモードだけ**を入れ、ランキングだけを生徒向け本体
-（`asumax1128/factorfactor`）と共有する。リポジトリ名は `factorfactor-solo`、タイトル表記は「FACTOR×FACTOR solo」（管理人決定）。
+（`asumax1128/factorfactor`）と共有する。リポジトリ名は `factorsolo`、タイトル表記は「FACTOR×FACTOR solo」（管理人決定）。
 
 - 元にした本体：`asumax1128/factorfactor` の main（コミット `d884be7`、Ver.6.45）。本体には一切変更を加えていない。
 - オンライン対戦・協力ボス（週替わりボス）・学びの部屋・アカウント／ログイン・プロフィール・称号は、無効化ではなくコードごと削除。
