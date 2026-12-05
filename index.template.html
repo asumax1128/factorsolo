@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>FACTOR×FACTOR solo</title>
+<meta name="description" content="因数分解をタイルのかけ算で解くスピードゲーム。ソロで遊べて、みんなのランキングに挑戦できます。" />
+<meta name="apple-mobile-web-app-title" content="FACTOR×FACTOR solo" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#F5F2EC" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+<script src="game-audio.js?v={{game-audio.js}}"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="ui-next/tokens.css?v={{ui-next/tokens.css}}" />
+<link rel="stylesheet" href="ui-next/results.css?v={{ui-next/results.css}}" />
+<link rel="stylesheet" href="ui-next/result-shell.css?v={{ui-next/result-shell.css}}" />
+<link rel="stylesheet" href="ui-next/play-frame.css?v={{ui-next/play-frame.css}}" />
+<link rel="stylesheet" href="ui-next/battle-ui.css?v={{ui-next/battle-ui.css}}" />
+<link rel="stylesheet" href="ui-next/help.css?v={{ui-next/help.css}}" />
+<link rel="preload" href="fonts/katex/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/katex/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous" />
+<link rel="stylesheet" href="styles.css?v={{styles.css}}" />
+</head>
+<body>
+<div id="boot-status">読み込み中…</div>
+<div id="boot-error"></div>
+<div id="root"></div>
+
+<!-- 運用設定（緊急停止スイッチ・ランキング接続先）は config.js の1か所だけ -->
+<script src="config.js?v={{config.js}}"></script>
+<script src="assets.js?v={{assets.js}}"></script>
+<script src="ranking-client.js?v={{ranking-client.js}}"></script>
+<script src="solo-ui.js?v={{solo-ui.js}}"></script>
+<script>
+(function () {
+  function showBootError(title, detail) {
+    var s = document.getElementById('boot-status'); if (s) s.style.display = 'none';
+    var el = document.getElementById('boot-error'); if (!el) return;
+    el.style.display = 'block';
+    el.textContent = '⚠️ ' + title + '\n\n' + detail;
+  }
+  window.addEventListener('error', function (e) { showBootError('エラーが発生しました', (e.error && e.error.stack) ? e.error.stack : e.message); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason; showBootError('エラーが発生しました (Promise)', (r && r.stack) ? r.stack : String(r)); });
+  if (typeof React === 'undefined' || typeof ReactDOM === 'undefined') showBootError('起動時にエラーが発生しました', 'React の読み込みに失敗しました。通信環境を確認してください。');
+  else if (typeof Tone === 'undefined') showBootError('起動時にエラーが発生しました', 'Tone.js(音声ライブラリ)の読み込みに失敗しました。通信環境を確認してください。');
+  else {
+    var sc = document.createElement('script');
+    sc.src = 'app.js?v={{app.js}}';
+    sc.onload = function () { var s = document.getElementById('boot-status'); if (s) s.style.display = 'none'; };
+    sc.onerror = function () { showBootError('起動時にエラーが発生しました', 'app.js を読み込めませんでした。'); };
+    document.body.appendChild(sc);
+  }
+})();
+</script>
+</body>
+</html>

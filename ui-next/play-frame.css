@@ -1,0 +1,106 @@
+/* Ver.6.0 online A / B2 play frame. Presentation only, scoped to .pf-surface
+   (BattleSurface frame): rated A/B2, room B2 / CPU B2 (BattleView) and room A / CPU A (GameA header).
+   Never sets background or touch-action on the surface, and never styles the question card, tiles or board. */
+.pf-surface{--pf-panel:rgba(16,26,48,.78);--pf-line:#8EA0E0;--pf-soft:#324354;--pf-accent:#72dfce;--pf-gold:#ffc94d;--pf-text:#e8f0f5;--pf-muted:#aab6e0;
+ --pf-heading:BHeading,'Yu Gothic',sans-serif;--pf-number:BNumber,sans-serif}
+.pf-surface .v7-zone{gap:6px}
+/* header row: exit / mute / mode chip / big timer */
+.pf-surface .pf-bar,.pf-surface .pf-gbar{align-items:center}
+.pf-surface .pf-bar{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-start}
+.pf-surface .pf-ctl{display:flex;align-items:center;gap:6px;margin:0}
+.pf-surface .pf-exit,.pf-surface .pf-mute{min-height:44px;border:1px solid var(--pf-soft);border-radius:8px;background:rgba(11,20,48,.82);color:var(--pf-text);font:900 13px/1 var(--pf-heading);box-shadow:none}
+.pf-surface .pf-exit{min-width:72px;padding:0 12px}
+.pf-surface .pf-mute{min-width:44px;padding:0 8px}
+.pf-surface .pf-exit:focus-visible,.pf-surface .pf-mute:focus-visible,.pf-surface .pf-target:focus-visible{outline:3px solid var(--pf-accent);outline-offset:2px}
+.pf-surface .pf-chip{background:var(--pf-panel);border:1px solid var(--pf-soft);color:var(--pf-text);font:900 11px/1.3 var(--pf-heading);padding:4px 10px}
+.pf-surface .pf-bar .pf-ctl{order:1}
+.pf-surface .pf-bar .or-connection.pf-timer{order:2}
+.pf-surface .pf-bar .pf-chip{order:3;flex:1 1 100%;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the timer is the existing "対戦中・残り◯秒" status node, only restyled (same text, same update) */
+.pf-surface .or-connection.pf-timer{margin:0 0 0 auto;display:flex;align-items:baseline;gap:4px;white-space:nowrap;font:700 11px/1.1 var(--pf-heading);color:var(--pf-muted)}
+.pf-surface .pf-phase{font-size:10px}
+.pf-surface .pf-time{font:700 28px/1 var(--pf-number);font-variant-numeric:tabular-nums;color:var(--pf-gold);min-width:3.6ch;text-align:right}
+/* me vs opponent strip */
+.pf-surface .pf-versus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.pf-surface .pf-self,.pf-surface .or-opponent{min-width:0;max-width:none;width:auto;padding:6px 9px;border-radius:10px;font-size:12px}
+.pf-surface .pf-self{border:2px solid var(--pf-accent);background:var(--pf-panel);color:var(--pf-text);box-shadow:inset 0 0 0 2px #0B1430}
+.pf-surface .pf-name,.pf-surface .or-opponent b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 13px/1.3 var(--pf-heading);color:#fff;overflow-wrap:normal}
+.pf-surface .pf-self small,.pf-surface .or-opponent small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--pf-muted)}
+.pf-surface .pf-self .v7-hpb,.pf-surface .or-opponent .v7-hpb{margin-top:3px}
+.pf-surface .or-stat-grid{gap:6px}
+.pf-surface .or-progress i{height:6px}
+.pf-surface .or-b2-status{margin:0;padding:6px 10px;border:1px solid var(--pf-soft);border-radius:8px;background:var(--pf-panel);font:700 11px/1.4 var(--pf-heading);color:var(--pf-text);text-align:center}
+/* target selection for 3+ players (visibility only; the selection logic is unchanged) */
+.pf-surface .pf-targets{display:flex;flex-wrap:wrap;gap:6px}
+.pf-surface .pf-target{flex:1 1 42%;min-width:0;min-height:44px;padding:6px 8px;border:2px solid var(--pf-soft);border-radius:8px;background:var(--pf-panel);color:var(--pf-text);font:900 12px/1.3 var(--pf-heading);box-shadow:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-surface .pf-target[aria-pressed=true]{border-color:var(--pf-gold);background:#3a3216;color:#fff;box-shadow:inset 0 0 0 1px var(--pf-gold)}
+.pf-surface .pf-target:disabled{opacity:.45;text-decoration:line-through}
+.pf-surface .pf-target-mark{display:none;font-style:normal;margin-right:4px}
+.pf-surface .pf-target[aria-pressed=true] .pf-target-mark{display:inline}
+/* room A / CPU A header (GameA) uses the same look */
+.pf-surface .pf-gleft{min-width:0}
+.pf-surface .pf-youbar{display:flex;align-items:center;min-width:0}
+.pf-surface .pf-youbar .pf-name{padding:2px 10px;border:1px solid var(--pf-accent);border-radius:999px;background:var(--pf-panel);max-width:100%}
+.pf-surface .pf-stats{gap:6px}
+/* PC: left rail, board on the right */
+@media (min-width:900px) and (orientation:landscape){
+ .pf-surface .v7-play{grid-template-columns:minmax(300px,360px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"zone main" "status main";align-content:start;gap:14px}
+ .pf-surface .v7-zone{grid-area:zone;height:auto;gap:10px}
+ .pf-surface .v7-main{grid-area:main}
+ .pf-surface .or-b2-status{grid-area:status;align-self:start;font-size:12px}
+ .pf-surface .pf-versus{grid-template-columns:1fr}
+ .pf-surface .pf-time{font-size:44px}
+ .pf-surface .pf-name,.pf-surface .or-opponent b{font-size:16px}
+ .pf-surface .pf-self small,.pf-surface .or-opponent small{font-size:13px}
+ .pf-surface .pf-exit{min-width:84px;font-size:14px}
+ .pf-surface .pf-gbar{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .pf-surface .pf-gbar>:last-child{width:100%;max-width:none}
+}
+/* Chromebook / short landscape: board first, hints off, compact rail */
+@media (min-width:600px) and (max-width:899px) and (max-height:600px) and (orientation:landscape){
+ .pf-surface .v7-play{grid-template-columns:minmax(230px,36%) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"zone main" "status main";align-content:start;gap:8px}
+ .pf-surface .v7-zone{grid-area:zone;gap:4px}
+ .pf-surface .v7-main{grid-area:main}
+ .pf-surface .or-b2-status{grid-area:status;align-self:start}
+ .pf-surface .pf-target{flex:1 1 100%}
+}
+@media (max-height:560px){
+ .pf-surface .v7-hint{display:none}
+ .pf-surface .pf-time{font-size:22px}
+ .pf-surface .pf-self,.pf-surface .or-opponent{padding:4px 7px}
+ .pf-surface .or-b2-status{padding:3px 6px;font-size:10px}
+}
+/* small phones: keep every tile >= 60px tall inside the viewport (zone budget) */
+@media (max-height:640px) and (max-width:599px){
+ .pf-surface .v7-play{gap:3px}
+ .pf-surface .v7-zone{gap:3px}
+ .pf-surface .pf-bar{gap:3px 6px}
+ .pf-surface .pf-bar .pf-chip{padding:1px 8px;font-size:10px}
+ .pf-surface .pf-time{font-size:24px}
+ .pf-surface .pf-self,.pf-surface .or-opponent{padding:3px 7px}
+ .pf-surface .pf-name,.pf-surface .or-opponent b{font-size:12px}
+ .pf-surface .pf-youbar .pf-name{padding:0 8px}
+ .pf-surface .or-b2-status{padding:2px 6px;font-size:10px;line-height:1.2}
+}
+/* ---- math typography (textbook look): same-origin KaTeX faces + KaTeX spacing, CSS only ----
+   The shipped fonts (fonts/katex, KaTeX 0.16.9, MIT) are declared under their own names so the formulas look the same when the
+   CDN stylesheet is unreachable. MathText markup, values and the tile/question DOM are unchanged. */
+@font-face{font-family:FxMathMain;src:url("../fonts/katex/KaTeX_Main-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:FxMathItalic;src:url("../fonts/katex/KaTeX_Math-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+.pf-surface .fxm{font-family:FxMathMain,"KaTeX_Main","Times New Roman","Cambria Math",serif;font-size:1.1em;line-height:1.25}
+.pf-surface .fxm-v{font-family:FxMathItalic,"KaTeX_Math","Times New Roman","Cambria Math",serif;font-style:italic;padding-right:.02em}
+.pf-surface .fxm-op{margin:0 .2222em}
+.pf-surface .fxm-sup{font-size:.7em;position:static;top:auto;vertical-align:.55em;margin-left:.03em}
+/* fit: the glyphs are wider than the old fallback, so a formula never grows past its card.
+   --mw (em width estimate set by MathText) + container width units shrink only the long ones. */
+@supports (width:1cqw){
+ .pf-surface .v7-poly,.pf-surface [data-btile]{container-type:inline-size}
+ .pf-surface .v7-poly .fxm{font-size:min(1.12em,calc(92cqw / var(--mw,8)))}
+ .pf-surface [data-btile] .fxm{font-size:min(1.1em,calc(84cqw / var(--mw,6)))}
+ .pf-surface [data-btile][data-f*='"quadratic"'] .fxm{font-size:min(1em,calc(84cqw / var(--mw,6)))}
+}
+@supports not (width:1cqw){
+ .pf-surface .v7-poly .fxm{font-size:.9em}
+ .pf-surface [data-btile] .fxm{font-size:.95em}
+ .pf-surface [data-btile][data-f*='"quadratic"'] .fxm{font-size:.85em}
+}

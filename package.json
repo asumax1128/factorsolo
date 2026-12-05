@@ -1,0 +1,20 @@
+{
+  "name": "factorsolo",
+  "private": true,
+  "description": "FACTOR×FACTOR solo（公開版）。ソロモードのみ。ランキングだけ本体と共有。",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test:unit": "node --test tests/ranking-client.test.cjs tests/gas-merged.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test": "npm run build && npm run test:unit && npm run test:browser",
+    "serve": "node scripts/serve.cjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/browser": "^4.3.3",
+    "esbuild": "^0.23.1",
+    "playwright": "^1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tone": "^14.8.49"
+  }
+}
